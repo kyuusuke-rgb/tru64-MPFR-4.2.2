@@ -1,0 +1,41 @@
+MPFR 4.2.2
+Tru64 UNIX V5.1B / Alpha EV56
+GCC 4.9.4
+GMP 6.3.0
+
+--prefix=/usr/local/mpfr422
+--with-gmp=/usr/local/gmp630
+--disable-thread-safe
+
+CC=/usr/local/gcc494/bin/gcc
+CFLAGS="-O2 -mcpu=ev56 -mieee"
+LDFLAGS="-L/usr/local/gmp630/lib -Wl,-rpath,/usr/local/gmp630/lib"
+
+Validated test result:
+
+TOTAL: 198
+PASS: 195
+SKIP: 3
+XFAIL: 0
+FAIL: 0
+XPASS: 0
+ERROR: 0
+
+Tru64 compatibility notes:
+
+C11 TLS support detected by GCC 4.9.4 was disabled for this build.
+With thread-safe/TLS support enabled, MPFR exception-flag tests failed.
+
+With TLS disabled but without -mieee, the test suite reached:
+
+TOTAL: 198
+PASS: 190
+SKIP: 3
+FAIL: 5
+ERROR: 0
+
+The remaining failures terminated with SIGFPE in floating-point
+conversion-related tests.
+
+Adding -mieee produced the validated result of 195 PASS, 3 SKIP,
+0 FAIL, 0 ERROR.
