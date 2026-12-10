@@ -176,3 +176,65 @@ is preserved under:
 This port provides a modern multiple-precision floating-point library
 for native software development on Tru64 UNIX / Alpha while preserving
 the existing historical operating-system environment.
+
+## Additional Build: ES40 / Alpha EV67
+
+MPFR 4.2.2 was also successfully built and validated
+on Tru64 UNIX V5.1B running under the ES40 emulator.
+
+### Validated Environment
+
+- ES40 Emulator 0.95
+- Alpha EV67 configuration
+- Tru64 UNIX V5.1B
+- GCC 4.9.4
+- GMP 6.3.0
+- MPFR 4.2.2
+- CFLAGS: `-O2 -mcpu=ev67 -mieee -ffloat-store`
+
+### ES40 Floating-Point Fixes
+
+Initial testing revealed two failures involving
+IEEE floating-point subnormal handling.
+
+The ES40 developers investigated the reported
+differences against physical Alpha hardware
+and corrected the floating-point emulation.
+
+Validation was performed using ES40 source
+including commit `500c722a3`.
+
+### Test Results
+
+The complete MPFR 4.2.2 test suite passed:
+
+TOTAL: 198
+PASS: 195
+SKIP: 3
+FAIL: 0
+ERROR: 0
+
+Both previously problematic tests, `tget_d` and
+`tset_ld`, completed successfully.
+
+### Portable Package
+
+`mpfr-4.2.2-tru64-alphaev67-portable.tar.gz`
+
+Includes development headers, static and shared
+libraries, and upstream license documentation.
+
+GMP 6.3.0 is required separately.
+
+SHA256:
+
+`d97a9cc72a6db8c722c3d7d50dfdb5f1be0f9a9fddeb0694a56fb9fe4e454a77`
+
+### Acknowledgements
+
+Special thanks to the ES40 Emulator developers
+for their rapid investigation and fixes to
+IEEE floating-point exception handling.
+
+These improvements enabled the complete MPFR 4.2.2
+test suite to pass on the emulated Alpha system.
